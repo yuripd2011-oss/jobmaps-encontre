@@ -10,7 +10,9 @@ A página abriu em 390 por 844 pixels sem rolagem horizontal. Foram exercitados 
 
 ## Hospedagem
 
-O repositório privado foi enviado ao GitHub. O primeiro build da Vercel atingiu o limite de 12 funções do plano Hobby. As rotas foram consolidadas em uma função Python e a reescrita foi testada localmente. O build de staging seguinte atingiu READY. Uma verificação autenticada da Vercel retornou HTTP 200 na página inicial, 404 na rota inexistente e 400 no endpoint de saúde. O projeto Vercel ainda não tem as variáveis do Aiven e da sessão. O servidor local respondeu HTTP 200 tanto na página inicial quanto na rota de saúde.
+O primeiro build atingiu o limite de 12 funções do plano Hobby. A API foi consolidada em uma função Python. Com as variáveis configuradas, staging respondeu HTTP 200 na rota de saúde e na listagem de vagas.
+
+Em produção, a página inicial, a saúde da API e a listagem de vagas responderam HTTP 200 sem autenticação da Vercel. A rota de saúde confirmou a conexão com o Aiven. O painel retornou HTTP 403 para uma requisição anônima. A página pública está em [jobmaps-encontre.vercel.app](https://jobmaps-encontre.vercel.app/).
 
 ## Resumo para a apresentação
 
