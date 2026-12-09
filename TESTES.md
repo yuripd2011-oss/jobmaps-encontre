@@ -10,7 +10,7 @@ A página abriu em 390 por 844 pixels sem rolagem horizontal. Foram exercitados 
 
 ## Hospedagem
 
-O repositório privado foi enviado ao GitHub. O projeto Vercel foi criado na equipe Nexasoft e iniciou build a partir do GitHub. O ambiente online exige as variáveis de banco e sessão registradas no README. A apresentação pode usar a versão local com Aiven.
+O repositório privado foi enviado ao GitHub. O primeiro build da Vercel atingiu o limite de 12 funções do plano Hobby. As rotas foram consolidadas em uma função Python e a reescrita foi testada localmente. O build de staging seguinte atingiu READY. Uma verificação autenticada da Vercel retornou HTTP 200 na página inicial, 404 na rota inexistente e 400 no endpoint de saúde. O projeto Vercel ainda não tem as variáveis do Aiven e da sessão. O servidor local respondeu HTTP 200 tanto na página inicial quanto na rota de saúde.
 
 ## Resumo para a apresentação
 
