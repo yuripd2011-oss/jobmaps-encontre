@@ -1,0 +1,749 @@
+
+/* =========================================
+   JOBMAPS ENCONTRE 2.0
+   PREMIUM DESIGN SYSTEM
+   ========================================= */
+
+:root {
+    --cream: #F5DABF;
+    --green: #0F3D3A;
+    --wine: #6C151E;
+    --black: #101918;
+    --white: #FAF6F0;
+    --gold: #C4A46B;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+body {
+    background: var(--white);
+    font-family: "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* NAVEGAÇÃO FLUTUANTE */
+
+header {
+    position: fixed;
+    top: 20px;
+    left: 4%;
+    right: 4%;
+    width: 92%;
+    padding: 15px 30px;
+    border-radius: 20px;
+    background: #faf6f0e8;
+    border: 1px solid #ffffff90;
+    backdrop-filter: blur(25px);
+    box-shadow: 0 10px 50px #10191812;
+}
+
+.brand {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -2.5px;
+}
+
+nav {
+    gap: 30px;
+}
+
+nav a {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#account {
+    background: var(--green);
+    padding: 15px 26px;
+}
+
+/* PÁGINA INICIAL */
+
+.hero {
+    min-height: 100svh;
+    padding: 160px 7% 90px;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    background:
+        radial-gradient(
+            circle at 85% 35%,
+            #e2b98f80,
+            transparent 45%
+        ),
+        var(--cream);
+}
+
+.hero > div:first-child {
+    position: relative;
+    z-index: 2;
+}
+
+.hero small {
+    padding: 12px 18px;
+    border: 1px solid #0f3d3a35;
+    border-radius: 40px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(60px, 7.5vw, 125px);
+    line-height: .94;
+    letter-spacing: -.075em;
+    font-weight: 800;
+    margin: 35px 0;
+}
+
+.hero h1 em {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -.065em;
+}
+
+.hero h1 em::after {
+    display: none;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #0f3d3acc;
+    max-width: 470px;
+}
+
+.hero .btn {
+    padding: 21px 30px;
+    margin-top: 20px;
+    background: var(--green);
+    font-weight: 600;
+    box-shadow: 0 15px 40px #0f3d3a25;
+}
+
+/* MAPA ILUSTRATIVO DA HOME */
+
+.art {
+    position: relative;
+    min-height: 500px;
+    aspect-ratio: 1;
+    border-radius: 40px;
+    background: #0f3d3a;
+    background-image:
+        linear-gradient(
+            35deg,
+            transparent 47%,
+            #ffffff12 48%,
+            #ffffff12 51%,
+            transparent 52%
+        ),
+        linear-gradient(
+            125deg,
+            transparent 47%,
+            #ffffff12 48%,
+            #ffffff12 51%,
+            transparent 52%
+        );
+    background-size: 85px 85px;
+    box-shadow: 0 35px 80px #0f3d3a30;
+    overflow: hidden;
+}
+
+.art::before {
+    width: 90%;
+    background: radial-gradient(
+        circle,
+        #c4a46b25,
+        transparent 65%
+    );
+}
+
+.art .orbit {
+    border: 1px solid #f5dabf35;
+}
+
+.art .pin {
+    background: var(--cream);
+    color: var(--green);
+    width: 140px;
+    height: 140px;
+    font-size: 85px;
+    box-shadow: 0 0 60px #f5dabf35;
+}
+
+.art > span {
+    color: var(--cream);
+}
+
+.hero-map {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.hero-map path {
+    fill: none;
+    stroke: #c4a46b;
+    stroke-width: 2;
+    stroke-dasharray: 10 12;
+    animation: routeFlow 12s linear infinite;
+}
+
+@keyframes routeFlow {
+    to {
+        stroke-dashoffset: -220;
+    }
+}
+
+/* CARDS FLUTUANTES DA HOME */
+
+.floating-job {
+    position: absolute;
+    z-index: 5;
+    padding: 17px 20px;
+    border-radius: 16px;
+    background: #faf6f0f5;
+    color: var(--green);
+    border: 1px solid #ffffff90;
+    box-shadow: 0 15px 35px #00000025;
+    backdrop-filter: blur(15px);
+    animation: floatCard 6s ease-in-out infinite;
+}
+
+.floating-job strong {
+    display: block;
+    font-size: 16px;
+    margin: 6px 0;
+}
+
+.floating-job small {
+    border: 0;
+    padding: 0;
+    font-size: 9px;
+    color: var(--wine);
+}
+
+.floating-job p {
+    font-size: 12px;
+    margin: 0;
+}
+
+.floating-job.job-one {
+    top: 12%;
+    left: 7%;
+}
+
+.floating-job.job-two {
+    top: 38%;
+    right: 5%;
+    animation-delay: -2s;
+}
+
+.floating-job.job-three {
+    bottom: 14%;
+    left: 9%;
+    animation-delay: -4s;
+}
+
+@keyframes floatCard {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-16px);
+    }
+}
+
+/* FAIXA DE IDENTIDADE */
+
+.brand-strip {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 35px;
+    padding: 25px 6%;
+    background: var(--black);
+    color: var(--cream);
+    overflow: hidden;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.brand-strip b {
+    color: var(--gold);
+}
+
+/* SEÇÕES */
+
+section {
+    padding: 110px 7%;
+    scroll-margin-top: 100px;
+}
+
+section > small {
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+section > h2 {
+    font-size: clamp(40px, 5.5vw, 85px);
+    max-width: 950px;
+    font-weight: 750;
+    line-height: 1.05;
+}
+
+/* ÁREA DE VAGAS */
+
+#jobs {
+    background: var(--green);
+    color: var(--cream);
+}
+
+#jobs > p {
+    max-width: 650px;
+    opacity: .85;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto auto;
+    gap: 12px;
+    padding: 20px;
+    margin: 40px 0 25px;
+    background: #ffffff0b;
+    border: 1px solid #ffffff20;
+    border-radius: 24px;
+}
+
+.filters input,
+.filters select {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    border-radius: 12px;
+    padding: 16px;
+    background: var(--white);
+}
+
+.filters button {
+    border-radius: 12px;
+    background: var(--cream);
+    color: var(--green);
+    font-weight: 600;
+}
+
+.explore {
+    grid-template-columns: 1fr 1.6fr;
+    align-items: stretch;
+    gap: 20px;
+}
+
+#list {
+    padding: 15px;
+    background: #ffffff0a;
+    border: 1px solid #ffffff20;
+    border-radius: 24px;
+    max-height: 650px;
+    min-height: 500px;
+    overflow-y: auto;
+}
+
+#map {
+    min-height: 600px;
+    border: 0;
+    border-radius: 24px;
+}
+
+#list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#list::-webkit-scrollbar-thumb {
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+#list .tile {
+    border-radius: 16px;
+    padding: 24px;
+}
+
+#list .tile button {
+    background: var(--green);
+}
+
+/* FREELANCE */
+
+#freela {
+    position: relative;
+    isolation: isolate;
+    min-height: 70vh;
+    overflow: hidden;
+    background: var(--wine);
+}
+
+#freela::before {
+    content: "F";
+    position: absolute;
+    right: 3%;
+    top: -15%;
+    z-index: -1;
+    font-size: 650px;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #ffffff06;
+    pointer-events: none;
+}
+
+#freela h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(50px, 7vw, 110px);
+}
+
+#freela > p {
+    max-width: 500px;
+    font-size: 19px;
+}
+
+#freelist {
+    margin-top: 45px;
+}
+
+#freelist .tile {
+    background: var(--cream);
+    color: var(--wine);
+    border-radius: 25px;
+    padding: 30px;
+}
+
+#freelist .tile button {
+    background: var(--wine);
+    color: var(--cream);
+}
+
+/* FERRAMENTAS — BENTO GRID */
+
+#tools {
+    background: var(--white);
+}
+
+#modules {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(250px, auto);
+    gap: 18px;
+    margin-top: 50px;
+}
+
+#modules .tile {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 30px;
+    margin: 0;
+    border-radius: 26px;
+    min-height: 250px;
+}
+
+#modules .tile::before {
+    content: "✳";
+    position: absolute;
+    top: 22px;
+    right: 25px;
+    font-size: 45px;
+    opacity: .3;
+    transition: transform .8s var(--ease);
+}
+
+#modules .tile:hover::before {
+    transform: rotate(90deg) scale(1.3);
+}
+
+#modules .tile:nth-child(1) {
+    grid-column: span 2;
+    background: var(--green);
+    color: var(--cream);
+}
+
+#modules .tile:nth-child(2) {
+    background: var(--cream);
+    color: var(--green);
+}
+
+#modules .tile:nth-child(3) {
+    background: var(--wine);
+    color: var(--cream);
+}
+
+#modules .tile:nth-child(4) {
+    background: var(--cream);
+    color: var(--green);
+}
+
+#modules .tile:nth-child(5) {
+    background: var(--black);
+    color: var(--cream);
+}
+
+#modules .tile:nth-child(6) {
+    grid-column: span 2;
+    background: var(--green);
+    color: var(--cream);
+}
+
+#modules .tile:nth-child(7) {
+    grid-column: span 4;
+    min-height: 220px;
+    background: var(--wine);
+    color: var(--cream);
+}
+
+#modules .tile h3 {
+    font-size: clamp(26px, 3vw, 45px);
+    margin: 0;
+    letter-spacing: -2px;
+}
+
+#modules .tile p {
+    font-size: 15px;
+    opacity: .8;
+}
+
+#modules .tile button {
+    background: var(--white);
+    color: var(--green);
+    font-size: 13px;
+}
+
+#toolbox:not(:empty) {
+    padding: 30px;
+    border-radius: 24px;
+    background: var(--cream);
+    margin-top: 25px;
+}
+
+/* ÁREA DO USUÁRIO */
+
+#panel {
+    background: var(--black);
+    min-height: 400px;
+}
+
+#dashboard {
+    padding: 25px 0;
+}
+
+#panelLogin {
+    background: var(--cream);
+    color: var(--green);
+    padding: 18px 28px;
+}
+
+/* MODAIS */
+
+dialog {
+    padding: 40px;
+    border-radius: 28px;
+    background: var(--white);
+    border: 1px solid #ffffff70;
+}
+
+dialog h2 {
+    font-size: 42px;
+}
+
+dialog input,
+dialog select,
+dialog textarea {
+    padding: 17px;
+    border-radius: 12px;
+}
+
+dialog form > button {
+    background: var(--green);
+    padding: 18px;
+}
+
+/* RODAPÉ */
+
+footer {
+    padding: 65px 7%;
+    background: var(--green);
+    color: var(--cream);
+}
+
+footer .brand {
+    font-size: clamp(45px, 8vw, 100px);
+    letter-spacing: -.08em;
+}
+
+footer .brand span {
+    color: var(--gold);
+}
+
+footer p {
+    font-size: 14px;
+    opacity: .75;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+
+    nav {
+        gap: 15px;
+    }
+
+    .hero {
+        gap: 20px;
+    }
+
+    .art {
+        min-height: 400px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #modules {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #modules .tile:nth-child(7) {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 750px) {
+
+    header {
+        top: 10px;
+        left: 3%;
+        right: 3%;
+        width: 94%;
+        padding: 12px 18px;
+    }
+
+    header nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 18px;
+        padding: 8px 0;
+    }
+
+    nav a {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 160px 6% 60px;
+    }
+
+    .hero h1 {
+        font-size: clamp(50px, 12vw, 80px);
+    }
+
+    .art {
+        min-height: 350px;
+        max-height: none;
+        border-radius: 25px;
+    }
+
+    .art .pin {
+        width: 95px;
+        height: 95px;
+        font-size: 55px;
+    }
+
+    .floating-job {
+        padding: 12px;
+    }
+
+    .floating-job strong {
+        font-size: 12px;
+    }
+
+    .brand-strip {
+        flex-wrap: wrap;
+        font-size: 10px;
+    }
+
+    section {
+        padding: 70px 6%;
+        scroll-margin-top: 125px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .explore {
+        grid-template-columns: 1fr;
+    }
+
+    #list {
+        min-height: 160px;
+        max-height: 400px;
+    }
+
+    #map {
+        min-height: 380px;
+    }
+
+    #modules {
+        grid-template-columns: 1fr;
+    }
+
+    #modules .tile:nth-child(n) {
+        grid-column: span 1;
+    }
+
+    dialog {
+        padding: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+:where(a, button, input, textarea, select, summary):focus-visible {
+    outline: 3px solid #C9A66B;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.flow-cards .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1px solid #0F3D3A24;
+    background: #FFF4E8;
+}
+
+.flow-cards :is(button, .btn) {
+    margin-top: auto;
+}
+
+#profileForm label {
+    display: grid;
+    gap: .4rem;
+}

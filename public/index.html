@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F3D3A">
+
+    <meta name="description"
+          content="JobMaps Encontre — Descubra oportunidades perto de você.">
+
+    <title>JobMaps Encontre | Seu futuro começa perto.</title>
+
+    <!-- MAPAS -->
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- DESIGN SYSTEM -->
+
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/animations.css">
+    <link rel="stylesheet" href="/css/premium.css">
+
+    <!-- JAVASCRIPT -->
+
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script defer src="/js/main.js"></script>
+    <script defer src="/js/animations.js"></script>
+
+</head>
+
+<body>
+
+    <!-- NAVEGAÇÃO -->
+
+    <header>
+
+        <a class="brand" href="#home">
+            jobmaps<span>.</span>
+        </a>
+
+        <nav aria-label="Navegação principal">
+
+            <a href="#home">Início</a>
+            <a href="#jobs">Encontrar vagas</a>
+            <a href="#freela">Freelance</a>
+            <a href="#tools">Ferramentas</a>
+            <a href="#panel">Minha conta</a>
+
+        </nav>
+
+        <button id="account">
+            Entrar ↗
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- HOME PREMIUM -->
+
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <small>
+                    ✦ OPORTUNIDADES PERTO DE VOCÊ
+                </small>
+
+                <h1>
+                    Seu futuro<br>
+                    começa<br>
+                    <em>perto.</em>
+                </h1>
+
+                <p>
+                    O mundo do trabalho está mais perto
+                    do que você imagina. Descubra oportunidades,
+                    explore sua região e construa seu próprio caminho.
+                </p>
+
+                <a class="btn" href="#jobs">
+                    Explorar oportunidades ↗
+                </a>
+
+                <p style="font-size:12px; margin-top:25px;">
+                    LOCALIZAÇÃO · LIBERDADE · OPORTUNIDADES
+                </p>
+
+            </div>
+
+            <!-- MAPA CONCEITUAL ANIMADO -->
+
+            <div class="art" aria-hidden="true">
+
+                <svg class="hero-map"
+                     viewBox="0 0 600 600"
+                     preserveAspectRatio="xMidYMid slice">
+
+                    <g stroke="#F5DABF"
+                       stroke-width="6"
+                       opacity=".12"
+                       fill="none">
+
+                        <polyline points="0,100 160,130 220,0"/>
+                        <polyline points="0,230 180,250 350,100 600,130"/>
+                        <polyline points="0,400 160,340 350,410 600,330"/>
+                        <polyline points="100,600 180,420 160,250 160,130"/>
+                        <polyline points="350,600 350,410 420,240 350,100"/>
+                        <polyline points="500,600 470,400 520,230 600,210"/>
+
+                    </g>
+
+                    <!-- ROTAS ANIMADAS -->
+
+                    <path d="M80 110 Q180 110 220 230 T300 300"/>
+
+                    <path d="M300 300 Q420 220 510 260"/>
+
+                    <path d="M300 300 Q180 380 140 480"/>
+
+                    <path d="M300 300 Q390 430 500 500"/>
+
+                    <!-- PONTOS DO MAPA -->
+
+                    <g fill="#C4A46B">
+
+                        <circle cx="80" cy="110" r="7"/>
+                        <circle cx="510" cy="260" r="7"/>
+                        <circle cx="140" cy="480" r="7"/>
+                        <circle cx="500" cy="500" r="7"/>
+
+                    </g>
+
+                    <g fill="none"
+                       stroke="#C4A46B"
+                       opacity=".5">
+
+                        <circle cx="80" cy="110" r="17"/>
+                        <circle cx="510" cy="260" r="17"/>
+                        <circle cx="140" cy="480" r="17"/>
+                        <circle cx="500" cy="500" r="17"/>
+
+                    </g>
+
+                </svg>
+
+                <div class="orbit o1"></div>
+                <div class="orbit o2"></div>
+                <div class="orbit o3"></div>
+
+                <div class="pin">
+                    ✦
+                </div>
+
+                <!-- CARDS FLUTUANTES -->
+
+                <div class="floating-job job-one">
+
+                    <small>JOBSTART / 01</small>
+
+                    <strong>Primeiro emprego</strong>
+
+                    <p>Comece sua jornada.</p>
+
+                </div>
+
+                <div class="floating-job job-two">
+
+                    <small>JOBNOW / 02</small>
+
+                    <strong>Trabalhe hoje</strong>
+
+                    <p>Explore oportunidades.</p>
+
+                </div>
+
+                <div class="floating-job job-three">
+
+                    <small>FREELANCE / 03</small>
+
+                    <strong>Seu próprio ritmo</strong>
+
+                    <p>Mais liberdade.</p>
+
+                </div>
+
+                <span>
+                    MAPA ILUSTRATIVO · JOBMAPS
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- FAIXA DE IDENTIDADE -->
+
+        <div class="brand-strip" aria-hidden="true">
+
+            <span>Encontre seu caminho</span>
+
+            <b>✦</b>
+
+            <span>Explore sua região</span>
+
+            <b>✦</b>
+
+            <span>Construa seu futuro</span>
+
+            <b>✦</b>
+
+            <span>JobMaps Encontre</span>
+
+        </div>
+
+        <!-- ENCONTRAR EMPREGO -->
+
+        <section id="como-funciona" aria-labelledby="flow-title">
+            <h2 id="flow-title">Do mapa à candidatura.</h2>
+            <div class="cards flow-cards">
+                <article class="tile">
+                    <h3>Encontre vagas na sua região</h3>
+                    <p>Busque por CEP ou permita a localização para explorar oportunidades próximas.</p>
+                    <a class="btn" href="#jobs">Explorar o mapa</a>
+                </article>
+                <article class="tile">
+                    <h3>Acompanhe suas candidaturas</h3>
+                    <p>Salve vagas, envie uma apresentação e consulte o andamento no seu painel.</p>
+                    <button type="button" data-register="CANDIDATO">Criar conta de candidato</button>
+                </article>
+                <article class="tile">
+                    <h3>Contrate na sua região</h3>
+                    <p>Publique empregos e trabalhos temporários e organize as candidaturas pelo painel.</p>
+                    <button type="button" data-register="EMPRESA">Cadastrar empresa</button>
+                </article>
+            </div>
+        </section>
+
+        <section id="jobs" class="dark">
+
+            <small>
+                01 / EXPLORE SUA REGIÃO
+            </small>
+
+            <h2>
+                O trabalho está<br>
+                no mapa.
+            </h2>
+
+            <p>
+                Descubra empresas e oportunidades na sua região.
+                Utilize sua localização ou CEP para começar
+                a explorar.
+            </p>
+
+            <!-- FILTROS -->
+
+            <div class="filters">
+
+                <input
+                    id="search"
+                    placeholder="Cargo, empresa ou bairro"
+                    aria-label="Pesquisar vagas">
+
+                <input
+                    id="cep"
+                    placeholder="Seu CEP"
+                    inputmode="numeric"
+                    maxlength="9"
+                    aria-label="CEP">
+
+                <button id="cepbtn">
+                    Buscar CEP ↗
+                </button>
+
+                <button id="loc">
+                    ◎ Minha localização
+                </button>
+
+                <select id="type" aria-label="Tipo de contratação">
+
+                    <option value="">Todos os tipos</option>
+
+                    <option value="CLT">CLT</option>
+
+                    <option value="PJ">Pessoa jurídica</option>
+
+                    <option value="ESTAGIO">Estágio</option>
+
+                    <option value="JOVEM_APRENDIZ">Jovem aprendiz</option>
+
+                    <option value="FREELANCE">Freelance</option>
+
+                    <option value="TEMPORARIO">Temporário</option>
+
+                </select>
+
+                <select id="category" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+                <select id="workmode" aria-label="Modalidade">
+                    <option value="">Todas as modalidades</option><option value="PRESENCIAL">Presencial</option>
+                    <option value="HIBRIDO">Híbrido</option><option value="REMOTO">Remoto</option>
+                </select>
+                <input id="radius" type="number" min="1" placeholder="Distância máxima (km)" aria-label="Distância máxima em quilômetros" disabled>
+                <input id="salary" type="number" min="0" placeholder="Salário mensal mínimo" aria-label="Salário mensal mínimo">
+                <select id="mode" aria-label="Filtro de oportunidades">
+
+                    <option value="">Todas as vagas</option>
+
+                    <option value="now">JobNow — Trabalhe hoje</option>
+
+                    <option value="start">JobStart — Primeiro emprego</option>
+
+                </select>
+
+            </div>
+
+            <p id="mapmsg" role="status"></p>
+
+            <!-- VAGAS REAIS E MAPA INTERATIVO -->
+
+            <div class="explore">
+
+                <div id="list" aria-live="polite">
+
+                    <p>Carregando oportunidades...</p>
+
+                </div>
+
+                <div id="map"></div>
+
+            </div>
+
+        </section>
+
+        <!-- FREELANCE -->
+
+        <section id="freela" class="wine">
+
+            <small>
+                02 / LIBERDADE PARA TRABALHAR
+            </small>
+
+            <h2>
+                Seu tempo.<br>
+                Suas regras.
+            </h2>
+
+            <p>
+                Trabalhe quando quiser, explore novas experiências
+                e encontre serviços de curta duração que combinam
+                com seu estilo de vida.
+            </p>
+
+            <a class="btn"
+               href="#jobs"
+               style="background:#F5DABF;color:#6C151E;">
+
+                Explorar oportunidades ↗
+
+            </a>
+
+            <div id="freelist" class="cards"></div>
+
+        </section>
+
+        <!-- FERRAMENTAS JOBMAPS -->
+
+        <section id="tools">
+
+            <small>
+                03 / O ECOSSISTEMA JOBMAPS
+            </small>
+
+            <h2>
+                Mais que encontrar<br>
+                emprego.
+            </h2>
+
+            <p>
+                Sete ferramentas. Diferentes possibilidades.
+                Uma nova maneira de construir sua vida profissional.
+            </p>
+
+            <!-- BENTO GRID GERADO PELO MAIN.JS -->
+
+            <div id="modules" class="cards"></div>
+
+            <div id="toolbox"></div>
+
+        </section>
+
+        <!-- PAINEL DO USUÁRIO -->
+
+        <section id="panel" class="dark">
+
+            <small>
+                04 / SUA JORNADA PROFISSIONAL
+            </small>
+
+            <h2>
+                Seu futuro.<br>
+                Suas escolhas.
+            </h2>
+
+            <p>
+                Gerencie suas candidaturas, acompanhe oportunidades
+                e organize sua trajetória profissional.
+            </p>
+
+            <div id="dashboard">
+
+                Entre para acompanhar suas oportunidades.
+
+            </div>
+
+            <button id="panelLogin">
+                Entrar ou criar conta ↗
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ PREMIUM -->
+
+    <footer>
+
+        <a class="brand" href="#home">
+
+            jobmaps<span>.</span>
+
+        </a>
+
+        <h3>
+            O futuro está mais perto.
+        </h3>
+
+        <p>
+            Conectando pessoas, empresas e oportunidades.
+        </p>
+
+        <div style="display:flex;gap:25px;flex-wrap:wrap;margin:30px 0;">
+
+            <a href="#home">Início</a>
+
+            <a href="#jobs">Encontrar vagas</a>
+
+            <a href="#freela">Freelance</a>
+
+            <a href="#tools">Ferramentas</a>
+
+            <a href="#panel">Minha conta</a>
+
+        </div>
+
+        <hr style="border:0;border-top:1px solid #F5DABF30;">
+
+        <p>
+            © 2026 JobMaps Encontre.
+        </p>
+
+        <p>
+            Localização. Oportunidades. Liberdade.
+        </p>
+
+    </footer>
+
+    <!-- LOGIN E CADASTRO -->
+
+    <dialog id="auth">
+
+        <button class="close" aria-label="Fechar">
+            ×
+        </button>
+
+        <small>JOBMAPS / SUA CONTA</small>
+
+        <h2 id="authTitle">
+            Entrar
+        </h2>
+
+        <p>
+            Seu próximo passo começa aqui.
+        </p>
+
+        <form id="authForm">
+
+            <div id="registerFields" hidden>
+
+                <input
+                    name="nome" maxlength="150" autocomplete="name"
+                    placeholder="Nome ou empresa"
+                    aria-label="Nome ou empresa">
+
+                <input
+                    name="telefone" maxlength="20" autocomplete="tel"
+                    type="tel"
+                    placeholder="Telefone"
+                    aria-label="Telefone">
+
+                <input name="cep" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="CEP do candidato" aria-label="CEP do candidato">
+
+                <select name="tipo" aria-label="Tipo de conta">
+
+                    <option value="CANDIDATO">
+                        Estou procurando emprego
+                    </option>
+
+                    <option value="EMPRESA">
+                        Quero contratar
+                    </option>
+
+                </select>
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        name="aceite">
+
+                    Aceito o uso dos dados para cadastro
+                    e candidaturas.
+
+                </label>
+
+            </div>
+
+            <input
+                name="email" maxlength="254" autocomplete="email"
+                type="email"
+                placeholder="Seu e-mail"
+                aria-label="E-mail"
+                required>
+
+            <input
+                name="senha"
+                type="password"
+                maxlength="128" autocomplete="current-password"
+                placeholder="Sua senha"
+                aria-label="Senha"
+                required>
+
+            <button type="submit">
+
+                Continuar ↗
+
+            </button>
+
+        </form>
+
+        <button id="switchAuth">
+
+            Criar conta
+
+        </button>
+
+        <p id="authMsg" role="status"></p>
+
+    </dialog>
+
+    <!-- DETALHES DAS VAGAS -->
+
+    <dialog id="detail">
+
+        <button class="close" aria-label="Fechar">
+            ×
+        </button>
+
+        <div id="detailBody"></div>
+
+    </dialog>
+
+    <!-- NOTIFICAÇÕES -->
+
+    <div id="toast" role="status"></div>
+
+</body>
+
+</html>

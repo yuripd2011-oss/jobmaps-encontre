@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "JobMaps: instalar dependencias",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "requirements.txt"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "JobMaps: executar servidor local",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "-B",
+        "run_local.py"
+      ],
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "JobMaps: testar projeto",
+      "type": "process",
+      "command": "python",
+      "args": [
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
