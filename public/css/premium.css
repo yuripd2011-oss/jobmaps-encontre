@@ -747,3 +747,163 @@ button:disabled {
     display: grid;
     gap: .4rem;
 }
+
+#auth {
+    width: min(500px, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    background: #FFF4E8;
+    border: 1px solid #C9A66B;
+    box-shadow: 0 24px 80px #08272566;
+}
+
+#auth [hidden] { display: none !important; }
+
+#auth .auth-brand {
+    color: #0F3D3A;
+    font-weight: 850;
+    letter-spacing: -.035em;
+}
+
+#auth .auth-brand span { color: #6C151E; }
+
+#authTitle {
+    margin: 1.25rem 0 .5rem;
+    font-size: clamp(2rem, 7vw, 2.85rem);
+}
+
+#authDescription { margin: 0; }
+
+#auth .auth-close {
+    padding: 0;
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 1.5rem;
+}
+
+#authForm, #auth #registerFields:not([hidden]) { gap: .75rem; }
+
+#authForm label {
+    display: grid;
+    gap: .25rem;
+    font-weight: 650;
+}
+
+#authForm input:not([type="checkbox"]), #authForm select {
+    width: 100%;
+    min-height: 44px;
+    background: #fff;
+    border: 1px solid #0F3D3A75;
+}
+
+.auth-contact, .auth-password {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: .65rem;
+}
+
+.auth-password { grid-template-columns: minmax(0, 1fr) auto; }
+
+#auth #authConsent {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    font-weight: 500;
+    font-size: .9rem;
+}
+
+#authConsent input { margin-top: .3rem; }
+
+#auth #togglePassword, #auth #switchAuth {
+    color: #6C151E;
+    background: transparent;
+    border: 1px solid currentColor;
+    padding: .55rem .85rem;
+    min-height: 44px;
+}
+
+#authMsg { margin: 0; }
+#authMsg:empty { display: none; }
+#authMsg.auth-error { color: #6C151E; font-weight: 700; }
+
+#authForm[aria-busy="true"] #authMsg::before {
+    content: "";
+    display: inline-block;
+    width: .75rem;
+    height: .75rem;
+    margin-right: .5rem;
+    border: 2px solid #0F3D3A44;
+    border-top-color: #0F3D3A;
+    border-radius: 50%;
+    animation: auth-loading .7s linear infinite;
+}
+
+@keyframes auth-loading { to { rotate: 360deg; } }
+
+@media (max-width: 420px) {
+    .auth-contact { grid-template-columns: 1fr; }
+}
+
+.entry {
+    display: grid;
+    grid-template-columns: minmax(320px, .85fr) minmax(0, 1.5fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: start;
+    padding: clamp(1rem, 3vw, 2.5rem) 5%;
+    background: #F5DABF;
+}
+
+#home .entry-card {
+    width: 100%;
+    max-height: none;
+    margin: 0;
+    padding: clamp(1.2rem, 3vw, 2rem);
+    border: 1px solid #C9A66B;
+    border-radius: 24px;
+    background: #FFF4E8;
+    box-shadow: 0 14px 42px #0827251d;
+    scroll-margin-top: 110px;
+}
+
+#home [hidden] { display: none !important; }
+
+.entry-map {
+    min-width: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #0F3D3A;
+    color: #FFF4E8;
+    scroll-margin-top: 110px;
+}
+
+.entry-map-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: 1.25rem 1.25rem .5rem;
+}
+
+.entry-map-header h2, .entry-session h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.05;
+}
+
+.entry-map-header p { margin: .3rem 0 0; }
+.entry-map-header a { text-decoration: underline; text-underline-offset: .25em; }
+.entry-map-actions { display: flex; flex-wrap: wrap; gap: .6rem; padding: .5rem 1.25rem; }
+.entry-map-actions input { flex: 1 1 8rem; min-width: 0; }
+.entry-map-actions button { background: #FFF4E8; color: #0F3D3A; }
+.entry-map #map { height: clamp(380px, 61vh, 680px); min-height: 0; border-radius: 0; }
+.entry-map #mapmsg, .entry-map-note { margin: .5rem 1.25rem; }
+.entry-map #mapmsg:empty { display: none; }
+.entry-map-note { font-size: .875rem; }
+.explore.explore-list { display: block; }
+.application-intro { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 850px) {
+    .entry { grid-template-columns: minmax(0, 1fr); }
+    .entry-map-header { align-items: start; flex-direction: column; }
+    .entry-map #map { height: clamp(335px, 55vh, 520px); }
+}

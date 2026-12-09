@@ -63,138 +63,84 @@
 
         <!-- HOME PREMIUM -->
 
-        <section id="home" class="hero">
+        <section id="home" class="entry">
+            <div class="entry-card" id="auth" aria-labelledby="authTitle">
 
-            <div class="hero-content">
+        <div class="auth-brand">JobMaps <span>Encontre</span></div>
+        <h1 id="authTitle">Crie sua conta</h1>
+        <p id="authDescription">Informe seu CEP para encontrar vagas na sua cidade.</p>
 
-                <small>
-                    ✦ OPORTUNIDADES PERTO DE VOCÊ
-                </small>
-
-                <h1>
-                    Seu futuro<br>
-                    começa<br>
-                    <em>perto.</em>
-                </h1>
-
-                <p>
-                    O mundo do trabalho está mais perto
-                    do que você imagina. Descubra oportunidades,
-                    explore sua região e construa seu próprio caminho.
-                </p>
-
-                <a class="btn" href="#jobs">
-                    Explorar oportunidades ↗
-                </a>
-
-                <p style="font-size:12px; margin-top:25px;">
-                    LOCALIZAÇÃO · LIBERDADE · OPORTUNIDADES
-                </p>
-
+        <form id="authForm">
+            <div id="registerFields">
+                <label>Tipo de conta
+                    <select name="tipo">
+                        <option value="CANDIDATO">Estou procurando emprego</option>
+                        <option value="EMPRESA">Quero contratar</option>
+                    </select>
+                </label>
+                <label><span id="authNameLabel">Nome completo</span>
+                    <input name="nome" autocomplete="name" maxlength="150">
+                </label>
+                <div class="auth-contact">
+                    <label>Telefone
+                        <input name="telefone" type="tel" autocomplete="tel" maxlength="20" placeholder="(00) 00000-0000">
+                    </label>
+                    <label id="authCepField">CEP
+                        <input name="cep" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="00000-000">
+                    </label>
+                </div>
             </div>
-
-            <!-- MAPA CONCEITUAL ANIMADO -->
-
-            <div class="art" aria-hidden="true">
-
-                <svg class="hero-map"
-                     viewBox="0 0 600 600"
-                     preserveAspectRatio="xMidYMid slice">
-
-                    <g stroke="#F5DABF"
-                       stroke-width="6"
-                       opacity=".12"
-                       fill="none">
-
-                        <polyline points="0,100 160,130 220,0"/>
-                        <polyline points="0,230 180,250 350,100 600,130"/>
-                        <polyline points="0,400 160,340 350,410 600,330"/>
-                        <polyline points="100,600 180,420 160,250 160,130"/>
-                        <polyline points="350,600 350,410 420,240 350,100"/>
-                        <polyline points="500,600 470,400 520,230 600,210"/>
-
-                    </g>
-
-                    <!-- ROTAS ANIMADAS -->
-
-                    <path d="M80 110 Q180 110 220 230 T300 300"/>
-
-                    <path d="M300 300 Q420 220 510 260"/>
-
-                    <path d="M300 300 Q180 380 140 480"/>
-
-                    <path d="M300 300 Q390 430 500 500"/>
-
-                    <!-- PONTOS DO MAPA -->
-
-                    <g fill="#C4A46B">
-
-                        <circle cx="80" cy="110" r="7"/>
-                        <circle cx="510" cy="260" r="7"/>
-                        <circle cx="140" cy="480" r="7"/>
-                        <circle cx="500" cy="500" r="7"/>
-
-                    </g>
-
-                    <g fill="none"
-                       stroke="#C4A46B"
-                       opacity=".5">
-
-                        <circle cx="80" cy="110" r="17"/>
-                        <circle cx="510" cy="260" r="17"/>
-                        <circle cx="140" cy="480" r="17"/>
-                        <circle cx="500" cy="500" r="17"/>
-
-                    </g>
-
-                </svg>
-
-                <div class="orbit o1"></div>
-                <div class="orbit o2"></div>
-                <div class="orbit o3"></div>
-
-                <div class="pin">
-                    ✦
-                </div>
-
-                <!-- CARDS FLUTUANTES -->
-
-                <div class="floating-job job-one">
-
-                    <small>JOBSTART / 01</small>
-
-                    <strong>Primeiro emprego</strong>
-
-                    <p>Comece sua jornada.</p>
-
-                </div>
-
-                <div class="floating-job job-two">
-
-                    <small>JOBNOW / 02</small>
-
-                    <strong>Trabalhe hoje</strong>
-
-                    <p>Explore oportunidades.</p>
-
-                </div>
-
-                <div class="floating-job job-three">
-
-                    <small>FREELANCE / 03</small>
-
-                    <strong>Seu próprio ritmo</strong>
-
-                    <p>Mais liberdade.</p>
-
-                </div>
-
-                <span>
-                    MAPA ILUSTRATIVO · JOBMAPS
-                </span>
-
+            <label>E-mail
+                <input name="email" type="email" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com" required>
+            </label>
+            <label for="authPassword">Senha</label>
+            <div class="auth-password">
+                <input id="authPassword" name="senha" type="password" maxlength="128" autocomplete="current-password" required>
+                <button id="togglePassword" type="button" aria-controls="authPassword" aria-pressed="false">Mostrar</button>
             </div>
+            <small id="authPasswordHint">Use pelo menos 8 caracteres.</small>
+            <label id="authConsent">
+                <input type="checkbox" name="aceite">
+                <span>Aceito o uso dos meus dados para cadastro e candidaturas.</span>
+            </label>
+            <p id="authMsg" role="status" aria-live="polite"></p>
+            <button id="authSubmit" type="submit">Procurar emprego</button>
+        </form>
+        <button id="switchAuth" type="button">Já tenho conta</button>
+    </div>
+            <div class="entry-card entry-session" id="entrySession" hidden>
+                <h1 id="entryGreeting">Sua conta</h1>
+                <p>Explore as vagas do mapa e acompanhe suas candidaturas pelo painel.</p>
+                <a class="btn" href="#panel">Abrir meu painel</a>
+            </div>
+            <div class="entry-map" id="mapa" aria-labelledby="entryMapTitle">
+                <div class="entry-map-header">
+                    <div>
+                        <h2 id="entryMapTitle">Mapa de vagas</h2>
+                        <p>Encontre empresas com vagas abertas perto de você.</p>
+                    </div>
+                    <a href="#jobs">Ver lista de vagas</a>
+                </div>
+                <div class="entry-map-actions">
+                    <input
+                    id="cep"
+                    placeholder="Seu CEP"
+                    inputmode="numeric"
+                    maxlength="9"
+                    aria-label="CEP">
 
+                <button id="cepbtn">
+                    Buscar CEP ↗
+                </button>
+
+                <button id="loc">
+                    ◎ Minha localização
+                </button>
+                </div>
+                <p id="mapmsg" role="status"></p>
+                <div id="map" aria-label="Mapa interativo de vagas"></div>
+                <p class="entry-map-note">Clique em um marcador para abrir os detalhes da vaga.</p>
+            </div>
         </section>
 
         <!-- FAIXA DE IDENTIDADE -->
@@ -266,21 +212,6 @@
                     placeholder="Cargo, empresa ou bairro"
                     aria-label="Pesquisar vagas">
 
-                <input
-                    id="cep"
-                    placeholder="Seu CEP"
-                    inputmode="numeric"
-                    maxlength="9"
-                    aria-label="CEP">
-
-                <button id="cepbtn">
-                    Buscar CEP ↗
-                </button>
-
-                <button id="loc">
-                    ◎ Minha localização
-                </button>
-
                 <select id="type" aria-label="Tipo de contratação">
 
                     <option value="">Todos os tipos</option>
@@ -318,11 +249,11 @@
 
             </div>
 
-            <p id="mapmsg" role="status"></p>
+
 
             <!-- VAGAS REAIS E MAPA INTERATIVO -->
 
-            <div class="explore">
+            <div class="explore explore-list">
 
                 <div id="list" aria-live="polite">
 
@@ -330,7 +261,7 @@
 
                 </div>
 
-                <div id="map"></div>
+
 
             </div>
 
@@ -471,96 +402,7 @@
 
     <!-- LOGIN E CADASTRO -->
 
-    <dialog id="auth">
 
-        <button class="close" aria-label="Fechar">
-            ×
-        </button>
-
-        <small>JOBMAPS / SUA CONTA</small>
-
-        <h2 id="authTitle">
-            Entrar
-        </h2>
-
-        <p>
-            Seu próximo passo começa aqui.
-        </p>
-
-        <form id="authForm">
-
-            <div id="registerFields" hidden>
-
-                <input
-                    name="nome" maxlength="150" autocomplete="name"
-                    placeholder="Nome ou empresa"
-                    aria-label="Nome ou empresa">
-
-                <input
-                    name="telefone" maxlength="20" autocomplete="tel"
-                    type="tel"
-                    placeholder="Telefone"
-                    aria-label="Telefone">
-
-                <input name="cep" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="CEP do candidato" aria-label="CEP do candidato">
-
-                <select name="tipo" aria-label="Tipo de conta">
-
-                    <option value="CANDIDATO">
-                        Estou procurando emprego
-                    </option>
-
-                    <option value="EMPRESA">
-                        Quero contratar
-                    </option>
-
-                </select>
-
-                <label>
-
-                    <input
-                        type="checkbox"
-                        name="aceite">
-
-                    Aceito o uso dos dados para cadastro
-                    e candidaturas.
-
-                </label>
-
-            </div>
-
-            <input
-                name="email" maxlength="254" autocomplete="email"
-                type="email"
-                placeholder="Seu e-mail"
-                aria-label="E-mail"
-                required>
-
-            <input
-                name="senha"
-                type="password"
-                maxlength="128" autocomplete="current-password"
-                placeholder="Sua senha"
-                aria-label="Senha"
-                required>
-
-            <button type="submit">
-
-                Continuar ↗
-
-            </button>
-
-        </form>
-
-        <button id="switchAuth">
-
-            Criar conta
-
-        </button>
-
-        <p id="authMsg" role="status"></p>
-
-    </dialog>
 
     <!-- DETALHES DAS VAGAS -->
 

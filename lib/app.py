@@ -216,7 +216,16 @@ def handle(h):
                         result = {'ok': True, 'id': job_id}
                 elif action in ('apply','save','report') and role=='CANDIDATO' and method=='POST':
                     cid=run('SELECT id FROM candidatos WHERE usuario_id=%s',(uid,)).fetchone()['id']; vid=int(b['id']); require(run("SELECT id FROM vagas WHERE id=%s AND status='ATIVA' FOR UPDATE",(vid,)).fetchone())
-                    if action=='apply': run('INSERT IGNORE INTO candidaturas(candidato_id,vaga_id,apresentacao) VALUES(%s,%s,%s)',(cid,vid,b.get('apresentacao','')))
+                    if action == 'apply':
+                        introduction = b.get('apresentacao', '').strip()
+                        resume = b.get('curriculo_url', '').strip()
+                        require(len(introduction) <= 3000 and len(resume) <= 500)
+                        if resume:
+                            parsed = urlsplit(resume)
+                            require(parsed.scheme == 'https' and parsed.hostname and not parsed.username)
+                            introduction = f'{introduction}\n\nCurr\u00edculo: {resume}'.strip()
+                        run('INSERT IGNORE INTO candidaturas(candidato_id,vaga_id,apresentacao) VALUES(%s,%s,%s)',
+                            (cid, vid, introduction))
                     elif action=='save': run('INSERT IGNORE INTO vagas_salvas(candidato_id,vaga_id) VALUES(%s,%s)',(cid,vid))
                     else: run('INSERT INTO denuncias(usuario_id,vaga_id,motivo) VALUES(%s,%s,%s)',(uid,vid,b['motivo']))
                     result={'ok':True}

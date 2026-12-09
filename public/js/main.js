@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=v=>v==null?'A combinar':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});let user=null,jobs=[],map,markers,origin,reg=false;async function api(action, body) {
+const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=v=>v==null?'A combinar':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});let user=null,jobs=[],map,markers,origin,reg=true;async function api(action, body) {
   const response = await fetch('/api/' + action, body === undefined ? {} : {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
@@ -114,15 +114,7 @@ $('#cepbtn').onclick = async () => {
   const button = $('#cepbtn');
   button.disabled = true;
   try {
-    searchedCity = await lookupCep($('#cep').value);
-    origin = null;
-    originMarker?.remove();
-    $('#search').value = '';
-    $('#radius').value = '';
-    $('#radius').disabled = true;
-    $('#mapmsg').textContent = 'Vagas em ' + searchedCity.localidade + ' / ' + searchedCity.uf + '. Ative a localização para filtrar por quilômetros.';
-    render();
-    fitJobs();
+    showJobsForAddress(await lookupCep($('#cep').value));
   } catch (error) {
     toast(error.message);
   } finally {
@@ -141,19 +133,42 @@ for (const id of ['type', 'mode', 'category', 'workmode', 'radius', 'salary']) {
   $('#' + id).addEventListener('input', render);
 }
 
+function showJobsForAddress(address) {
+  searchedCity = address;
+  origin = null;
+  originMarker?.remove();
+  $('#search').value = '';
+  $('#radius').value = '';
+  $('#radius').disabled = true;
+  $('#mapmsg').textContent = 'Vagas em ' + address.localidade + ' / ' + address.uf +
+    '. Ative a localiza\u00e7\u00e3o para filtrar por quil\u00f4metros.';
+  render();
+  fitJobs();
+}
+
 function auth() {
   $('#authMsg').textContent = '';
-  $('#auth').showModal();
+  if (user) return;
+  (reg ? authForm.elements.nome : authForm.elements.email).focus({preventScroll: true});
+  $('#auth').scrollIntoView({block: 'start'});
 }
 
 function updateSession(account) {
   user = account;
+  $('#auth').hidden = Boolean(account);
+  $('#entrySession').hidden = !account;
+  if (account) $('#entryGreeting').textContent = 'Ol\u00e1, ' + account.nome;
+  requestAnimationFrame(() => map?.invalidateSize());
   $('#account').textContent = account ? 'Sair' : 'Entrar ↗';
   panel();
 }
 
 $('#account').onclick = async () => {
-  if (!user) return auth();
+  if (!user) {
+    reg = false;
+    updateAuthFields();
+    return auth();
+  }
   try {
     await api('logout', {});
     updateSession(null);
@@ -167,20 +182,43 @@ document.querySelectorAll('.close').forEach(button => {
 });
 
 const authForm = $('#authForm');
+function togglePassword(visible) {
+  authForm.elements.senha.type = visible ? 'text' : 'password';
+  $('#togglePassword').textContent = visible ? 'Ocultar' : 'Mostrar';
+  $('#togglePassword').setAttribute('aria-pressed', String(visible));
+}
+
+$('#togglePassword').onclick = () => togglePassword(authForm.elements.senha.type === 'password');
+authForm.elements.cep.addEventListener('input', event => {
+  const digits = event.target.value.replace(/\D/g, '').slice(0, 8);
+  event.target.value = digits.length > 5 ? digits.slice(0, 5) + '-' + digits.slice(5) : digits;
+});
+
 function updateAuthFields() {
   const fields = authForm.elements;
   const candidate = fields.tipo.value === 'CANDIDATO';
   $('#registerFields').hidden = !reg;
+  $('#authConsent').hidden = !reg;
+  $('#authPasswordHint').hidden = !reg;
+  $('#authCepField').hidden = !candidate;
   fields.nome.required = reg;
   fields.aceite.required = reg;
   fields.telefone.required = reg && candidate;
-  fields.cep.hidden = !candidate;
   fields.cep.required = reg && candidate;
   fields.senha.minLength = reg ? 8 : 1;
   fields.senha.autocomplete = reg ? 'new-password' : 'current-password';
-  $('#authTitle').textContent = reg ? 'Criar conta' : 'Entrar';
-  $('#switchAuth').textContent = reg ? 'Já tenho conta' : 'Criar conta';
+  if (reg) fields.senha.setAttribute('aria-describedby', 'authPasswordHint');
+  else fields.senha.removeAttribute('aria-describedby');
+  $('#authNameLabel').textContent = candidate ? 'Nome completo' : 'Nome da empresa';
+  $('#authTitle').textContent = reg ? 'Crie sua conta' : 'Entre na sua conta';
+  $('#authDescription').textContent = reg
+    ? (candidate ? 'Informe seu CEP para encontrar vagas na sua cidade.' : 'Crie seu perfil para publicar e gerenciar vagas.')
+    : 'Acompanhe suas candidaturas e encontre novas oportunidades.';
+  $('#authSubmit').textContent = reg ? (candidate ? 'Procurar emprego' : 'Cadastrar empresa') : 'Entrar';
+  $('#switchAuth').textContent = reg ? 'J\u00e1 tenho conta' : 'Criar conta';
   $('#authMsg').textContent = '';
+  $('#authMsg').classList.remove('auth-error');
+  togglePassword(false);
 }
 authForm.elements.tipo.onchange = updateAuthFields;
 for (const button of document.querySelectorAll('[data-register]')) {
@@ -194,6 +232,7 @@ for (const button of document.querySelectorAll('[data-register]')) {
 $('#switchAuth').onclick = () => {
   reg = !reg;
   updateAuthFields();
+  (reg ? authForm.elements.nome : authForm.elements.email).focus();
 };
 updateAuthFields();
 
@@ -211,32 +250,47 @@ async function lookupCep(value) {
 
 authForm.onsubmit = async event => {
   event.preventDefault();
-  const submit = authForm.querySelector('[type=submit]');
-  submit.disabled = true;
-  $('#switchAuth').disabled = true;
-  $('#authMsg').textContent = 'Aguarde…';
+  const form = authForm.elements;
+  const registration = reg;
+  const values = formData(authForm);
+  const candidate = registration && values.tipo === 'CANDIDATO';
+  const body = registration
+    ? {...values, aceite: form.aceite.checked}
+    : {email: values.email, senha: values.senha};
+
+  const controls = [...authForm.querySelectorAll('input, select, button'), $('#switchAuth')];
+  controls.forEach(control => { control.disabled = true; });
+  authForm.setAttribute('aria-busy', 'true');
+  $('#authMsg').classList.remove('auth-error');
+  $('#authMsg').textContent = candidate ? 'Buscando a cidade do seu CEP\u2026' : 'Aguarde\u2026';
   try {
-    const values = formData(authForm);
-    const body = reg
-      ? {...values, aceite: authForm.elements.aceite.checked}
-      : {email: values.email, senha: values.senha};
-    if (reg && body.tipo === 'CANDIDATO') {
-      const address = await lookupCep(body.cep);
+    let address;
+    if (candidate) {
+      address = await lookupCep(body.cep);
       body.cidade = address.localidade;
       body.estado = address.uf;
+      $('#authMsg').textContent = 'Criando sua conta\u2026';
     }
-    updateSession(await api(reg ? 'register' : 'login', body));
+    const account = await api(registration ? 'register' : 'login', body);
+    updateSession(account);
     authForm.reset();
-    reg = false;
+    reg = true;
     updateAuthFields();
-    $('#auth').close();
-    location.hash = 'panel';
-    toast('Olá, ' + user.nome);
+    if (address) {
+      $('#cep').value = address.cep || body.cep;
+      showJobsForAddress(address);
+      location.hash = 'mapa';
+      $('#mapa').scrollIntoView({block: 'start'});
+    } else {
+      location.hash = 'panel';
+    }
+    toast('Ol\u00e1, ' + account.nome);
   } catch (error) {
     $('#authMsg').textContent = error.message;
+    $('#authMsg').classList.add('auth-error');
   } finally {
-    submit.disabled = false;
-    $('#switchAuth').disabled = false;
+    controls.forEach(control => { control.disabled = false; });
+    authForm.removeAttribute('aria-busy');
   }
 };
 
@@ -245,7 +299,7 @@ api('session').then(account => {
 }).catch(error => {
   if (error.status !== 403) $('#dashboard').textContent = error.message;
 });
-function detail(j){$('#detailBody').innerHTML=`<h2>${esc(j.titulo)}</h2><p>${esc(j.empresa)} · ${esc(j.verificacao)}</p><p>${esc(j.descricao)}</p><p>Requisitos: ${esc(j.requisitos||'Não informados')}</p><p>${money(j.salario_minimo)} · ${esc(j.remuneracao_tipo)}</p><textarea id="intro" placeholder="Sua apresentação"></textarea><p><button id="apply">Candidatar</button> <button id="save">Salvar</button> <button id="report">Denunciar</button></p>${j.latitude!=null&&j.longitude!=null?`<a class="btn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${Number(j.latitude)}&mlon=${Number(j.longitude)}#map=16/${Number(j.latitude)}/${Number(j.longitude)}">Ver localização</a>`:''}`;const facts = [
+function detail(j){$('#detailBody').innerHTML=`<h2>${esc(j.titulo)}</h2><p>${esc(j.empresa)} · ${esc(j.verificacao)}</p><p>${esc(j.descricao)}</p><p>Requisitos: ${esc(j.requisitos||'Não informados')}</p><p>${money(j.salario_minimo)} · ${esc(j.remuneracao_tipo)}</p><label for="intro">Breve apresentação</label><textarea id="intro" maxlength="3000" placeholder="Conte um pouco sobre você"></textarea><label for="resumeUrl">Link do currículo (opcional)</label><input id="resumeUrl" type="url" maxlength="500" placeholder="https://"><p><button id="apply">Candidatar</button> <button id="save">Salvar</button> <button id="report">Denunciar</button></p>${j.latitude!=null&&j.longitude!=null?`<a class="btn" target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${Number(j.latitude)}&mlon=${Number(j.longitude)}#map=16/${Number(j.latitude)}/${Number(j.longitude)}">Ver localização</a>`:''}`;const facts = [
   [j.cidade, j.estado].filter(Boolean).join(' / '), j.modalidade,
   j.quantidade_vagas && j.quantidade_vagas + ' vaga(s)',
   j.publicado_em && 'Publicada em ' + j.publicado_em.slice(0, 10).split('-').reverse().join('/'),
@@ -256,7 +310,7 @@ function detail(j){$('#detailBody').innerHTML=`<h2>${esc(j.titulo)}</h2><p>${esc
 const metadata = document.createElement('p');
 metadata.textContent = facts.join(' \u00b7 ');
 $('#detailBody').querySelector('h2').after(metadata);
-$('#detail').showModal();for(let a of ['apply','save','report'])$('#'+a).onclick=async()=>{if(!user){$('#detail').close();auth();return}try{let b={id:j.id,apresentacao:$('#intro').value};if(a==='report'){b.motivo=prompt('Motivo da denúncia');if(!b.motivo)return}await api(a,b);toast('Operação registrada');panel()}catch(e){toast(e.message)}}}document.addEventListener('click',e=>{if(e.target.dataset.job)detail(jobs.find(j=>+j.id===+e.target.dataset.job))});async function panel(){let d=$('#dashboard');$('#panelLogin').hidden=!!user;if(!user){d.textContent='Entre para acompanhar suas oportunidades.';return}try{const account=user;let [p, profile]=await Promise.all([api('panel'), api('profile')]);if(user!==account)return;d.innerHTML=`<h3>Olá, ${esc(user.nome)}</h3>`+Object.entries(p).map(([k,a])=>`<h3>${({jobs:'Minhas vagas',saved:'Favoritos',applications:'Candidaturas'})[k]}</h3>`+(a.map(x=>`<div class="tile">${esc(x.titulo)} · ${esc(x.nome||'')} ${esc(x.status||'')} ${k==='jobs'? `<button type="button" data-edit="${Number(x.id)}">Editar</button> ${x.status==='ATIVA'?`<button type="button" data-close-job="${Number(x.id)}">Encerrar</button>`:''}`:''} ${user.tipo==='EMPRESA'&&k==='applications'?`<select data-status="${Number(x.id)}"><option>Alterar status</option><option>EM_ANALISE</option><option>ENTREVISTA</option><option>APROVADA</option><option>NAO_SELECIONADA</option></select>`:''}</div>`).join('')||'<p>Sem registros.</p>')).join('');d.insertAdjacentHTML('afterbegin', '<details class="tile"><summary>Editar perfil</summary><form id="profileForm">' +
+$('#detail').showModal();for(let a of ['apply','save','report'])$('#'+a).onclick=async()=>{if(!user){$('#detail').close();auth();return}try{let b={id:j.id};if(a==='apply'){b.apresentacao=$('#intro').value;b.curriculo_url=$('#resumeUrl').value.trim()}if(a==='report'){b.motivo=prompt('Motivo da denúncia');if(!b.motivo)return}await api(a,b);toast('Operação registrada');panel()}catch(e){toast(e.message)}}}document.addEventListener('click',e=>{if(e.target.dataset.job)detail(jobs.find(j=>+j.id===+e.target.dataset.job))});async function panel(){let d=$('#dashboard');$('#panelLogin').hidden=!!user;if(!user){d.textContent='Entre para acompanhar suas oportunidades.';return}try{const account=user;let [p, profile]=await Promise.all([api('panel'), api('profile')]);if(user!==account)return;d.innerHTML=`<h3>Olá, ${esc(user.nome)}</h3>`+Object.entries(p).map(([k,a])=>`<h3>${({jobs:'Minhas vagas',saved:'Favoritos',applications:'Candidaturas'})[k]}</h3>`+(a.map(x=>`<div class="tile">${esc(x.titulo)} · ${esc(x.nome||'')} ${esc(x.status||'')}${k==='applications'&&x.apresentacao? `<p class="application-intro">${esc(x.apresentacao)}</p>`:''} ${k==='jobs'? `<button type="button" data-edit="${Number(x.id)}">Editar</button> ${x.status==='ATIVA'?`<button type="button" data-close-job="${Number(x.id)}">Encerrar</button>`:''}`:''} ${user.tipo==='EMPRESA'&&k==='applications'?`<select data-status="${Number(x.id)}"><option>Alterar status</option><option>EM_ANALISE</option><option>ENTREVISTA</option><option>APROVADA</option><option>NAO_SELECIONADA</option></select>`:''}</div>`).join('')||'<p>Sem registros.</p>')).join('');d.insertAdjacentHTML('afterbegin', '<details class="tile"><summary>Editar perfil</summary><form id="profileForm">' +
   '<label>Nome <input name="nome" required maxlength="150"></label>' +
   '<label>Telefone <input name="telefone" type="tel" maxlength="20"></label>' +
   '<label>Descri\u00e7\u00e3o <textarea name="descricao" maxlength="2000"></textarea></label>' +

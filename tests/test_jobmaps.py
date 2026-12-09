@@ -113,12 +113,15 @@ class JobMapsFlow(unittest.TestCase):
         request(candidate, '/api/update_profile', {'nome': 'Candidato ficticio', 'objetivo': 'Atendimento'})
         self.assertEqual(request(candidate, '/api/profile')['objetivo'], 'Atendimento')
         request(candidate, '/api/publish', {'id': job_id, 'encerrar': True}, 403)
-        request(candidate, '/api/apply', {'id': job_id, 'apresentacao': 'Teste automatizado'})
+        request(candidate, '/api/apply', {'id': job_id, 'curriculo_url': 'http://example.invalid/cv'}, 400)
+        resume = 'https://example.invalid/curriculo'
+        request(candidate, '/api/apply', {'id': job_id, 'apresentacao': 'Teste automatizado', 'curriculo_url': resume})
         request(candidate, '/api/save', {'id': job_id})
         panel = request(candidate, '/api/panel')
         self.assertEqual(panel['saved'][0]['titulo'], opportunity['titulo'])
         self.assertEqual(panel['applications'][0]['status'], 'ENVIADA')
         application = request(company, '/api/panel')['applications'][0]
+        self.assertIn(resume, application['apresentacao'])
         request(company, '/api/status', {'id': application['id'], 'status': 'ENTREVISTA'})
         self.assertEqual(request(candidate, '/api/panel')['applications'][0]['status'], 'ENTREVISTA')
         request(company, '/api/publish', {'id': job_id, 'encerrar': True})
