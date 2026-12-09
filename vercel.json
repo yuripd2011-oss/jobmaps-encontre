@@ -1,1 +1,15 @@
-{"framework":null,"outputDirectory":"public","functions":{"api/*.py":{"includeFiles":"lib/**"}}}
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "lib/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:action",
+      "destination": "/api?jobmaps_route=:action"
+    }
+  ]
+}
