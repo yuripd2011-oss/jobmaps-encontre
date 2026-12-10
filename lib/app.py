@@ -9,7 +9,7 @@ from mysql.connector import Error as DatabaseError
 
 LOGGER = logging.getLogger(__name__)
 SESSION_AGE = 86400
-ROUTES = {**dict.fromkeys(("health", "jobs", "panel", "session", "categories", "profile"), "GET"), **dict.fromkeys(("login", "register", "logout", "publish", "update_profile", "apply", "save", "report", "status"), "POST")}
+ROUTES = {**dict.fromkeys(("health", "jobs", "panel", "session", "categories", "profile", "map-config"), "GET"), **dict.fromkeys(("login", "register", "logout", "publish", "update_profile", "apply", "save", "report", "status"), "POST")}
 from lib.db import connection
 
 def sign(payload):
@@ -71,6 +71,11 @@ def handle(h):
             return respond(h, 415, {'error': 'Envie dados no formato JSON.'})
         b = json.loads(h.rfile.read(n)) if n else {}
         require(isinstance(b, dict))
+        if action == 'map-config':
+            public_token = os.getenv('MAPBOX_PUBLIC_TOKEN', '').strip()
+            return respond(h, 200, {
+                'mapboxToken': public_token if re.fullmatch(r'pk\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+', public_token) else None
+            })
         if action == 'logout':
             return respond(h, 200, {'ok': True}, cookie=session_cookie(h))
         with connection() as db:
